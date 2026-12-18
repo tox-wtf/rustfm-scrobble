@@ -1,7 +1,6 @@
 #![doc(html_root_url = "https://docs.rs/rustfm-scrobble/1.0.0")]
 #![deny(clippy::all)]
 #![deny(clippy::pedantic)]
-#![allow(clippy::must_use_candidate)] // TODO: <-
 #![allow(clippy::missing_errors_doc)] // TODO: <-
 //! # rustfm-scrobble
 //!

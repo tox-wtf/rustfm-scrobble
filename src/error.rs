@@ -15,6 +15,7 @@ pub struct ScrobblerError {
 }
 
 impl ScrobblerError {
+    #[must_use]
     pub fn new(err_msg: String) -> Self {
         ScrobblerError { err_msg }
     }

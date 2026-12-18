@@ -160,14 +160,17 @@ pub mod responses {
     pub struct ScrobbleList(Vec<ScrobbleResponse>);
 
     impl ScrobbleList {
+        #[must_use]
         pub fn new() -> Self {
             Self(vec![])
         }
 
+        #[must_use]
         pub fn is_empty(&self) -> bool {
             self.0.is_empty()
         }
 
+        #[must_use]
         pub fn len(&self) -> usize {
             self.0.len()
         }
@@ -254,6 +257,7 @@ pub mod metadata {
         /// ```
         ///
         /// [`Scrobbler`]: struct.Scrobbler.html
+        #[must_use]
         pub fn new(artist: &str, track: &str, album: &str) -> Self {
             Self {
                 artist: artist.to_owned(),
@@ -294,6 +298,7 @@ pub mod metadata {
         /// let scrobble_map = scrobble.as_map();
         /// assert_eq!(scrobble_map.get("artist"), "Example Artist");
         /// ```
+        #[must_use]
         pub fn as_map(&self) -> HashMap<String, String> {
             let mut params = HashMap::new();
             params.insert("track".to_string(), self.track.clone());
@@ -308,16 +313,19 @@ pub mod metadata {
         }
 
         /// Returns the `Scrobble`'s artist name
+        #[must_use]
         pub fn artist(&self) -> &str {
             &self.artist
         }
 
         /// Returns the `Scrobble`'s track name
+        #[must_use]
         pub fn track(&self) -> &str {
             &self.track
         }
 
         /// Returns the `Scrobble`'s album name
+        #[must_use]
         pub fn album(&self) -> &str {
             &self.album
         }
@@ -368,14 +376,17 @@ pub mod metadata {
     pub struct ScrobbleBatch(Vec<Scrobble>);
 
     impl ScrobbleBatch {
+        #[must_use]
         pub fn new() -> ScrobbleBatch {
             ScrobbleBatch(vec![])
         }
 
+        #[must_use]
         pub fn is_empty(&self) -> bool {
             self.0.is_empty()
         }
 
+        #[must_use]
         pub fn len(&self) -> usize {
             self.0.len()
         }

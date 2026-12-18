@@ -56,6 +56,7 @@ impl Scrobbler {
     /// [API Authentication documentation](https://www.last.fm/api/authentication)
     ///
     /// [API Account Registration form](https://www.last.fm/api/account/create)
+    #[must_use]
     pub fn new(api_key: &str, api_secret: &str) -> Self {
         let client = LastFm::new(api_key, api_secret);
 
@@ -285,6 +286,7 @@ impl Scrobbler {
     /// See [`authenticate_with_session_key`] for more information on Last.fm API Session Keys
     ///
     /// [`authenticate_with_session_key`]: struct.Scrobbler.html#method.authenticate_with_session_key
+    #[must_use]
     pub fn session_key(&self) -> Option<&str> {
         self.client.session_key()
     }
