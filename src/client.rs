@@ -157,7 +157,7 @@ impl LastFm {
         params: HashMap<String, String>,
     ) -> Result<String, String> {
         self.send_request(operation, params)
-            .map_err(|err| err.to_string())
+            .map_err(|err| err.clone())
     }
 
     fn send_request(

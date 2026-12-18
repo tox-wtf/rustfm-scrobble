@@ -131,7 +131,7 @@ impl Credentials {
 
         let mut sig = String::new();
         for k in keys {
-            sig.push_str((k.to_string() + sig_params[k].as_str()).as_str());
+            sig.push_str((k.clone() + sig_params[k].as_str()).as_str());
         }
 
         sig.push_str(self.api_secret.as_str());
